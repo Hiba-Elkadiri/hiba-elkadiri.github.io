@@ -1,8 +1,8 @@
 export const ui = {
   fr: {
-    title: 'Hiba El Kadiri | Data Scientist & AI Engineer en formation',
+    title: 'Hiba El Kadiri (Hiba Elkadiri) | Future Data Scientist & AI Engineer',
     description:
-      "Portfolio de Hiba El Kadiri, élève ingénieure en Data Science et IA générative à l’EMSI Marrakech. Projets, expériences et CV. PFE dès février 2027.",
+      "Portfolio de Hiba El Kadiri (Elkadiri), élève ingénieure en Data Science et IA générative à l’EMSI Marrakech. Projets, CV. PFE dès février 2027.",
     skip: 'Aller au contenu', menu: 'Menu', theme: 'Changer de thème clair ou sombre',
     nav: [['about', 'À propos'], ['experience', 'Expérience'], ['projects', 'Projets'], ['skills', 'Compétences'], ['education', 'Formation'], ['contact', 'Contact']],
     cv: 'Télécharger mon CV', cvShort: 'CV (PDF)', cvFile: 'CV en français, PDF',
@@ -14,7 +14,7 @@ export const ui = {
     gridNote: 'Le fond est une vraie matrice 8×8 de trafic réseau, tirée de mon projet CyberVision Gen.',
     aboutH: 'À propos de Hiba El Kadiri',
     about: [
-      "Je suis en 3e année de cycle d’ingénieur en informatique à l’École Marocaine des Sciences de l’Ingénieur (EMSI) de Marrakech, spécialité IA et Data. Je me spécialise en Science des Données et en Intelligence Artificielle Générative.",
+      "Je m’appelle Hiba El Kadiri, aussi écrit Hiba Elkadiri. Je suis en 3e année de cycle d’ingénieur en informatique à l’École Marocaine des Sciences de l’Ingénieur (EMSI) de Marrakech, spécialité IA et Data. Je me spécialise en Science des Données et en Intelligence Artificielle Générative.",
       "Chez Orange Maroc, j’ai conçu un agent IA qui analyse et valide des applications OTT émergentes. Dans mes projets, je travaille sur le NLP pour la darija, les GAN pour la cybersécurité, l’apprentissage par renforcement et la data engineering.",
       "Mon objectif : intégrer une équipe Data ou IA pour mon projet de fin d’études, puis exercer comme Data Scientist ou AI Engineer.",
     ],
@@ -30,7 +30,7 @@ export const ui = {
     form: { name: 'Votre nom', email: 'Votre e-mail', message: 'Votre message', send: 'Envoyer le message', mail: 'Préparer l’e-mail', mailNote: 'Votre messagerie s’ouvrira avec le message prêt à envoyer.', sending: 'Envoi en cours…', ok: 'Message envoyé. Merci, je vous répondrai par e-mail.', opened: 'Votre messagerie devrait s’ouvrir avec le message. Si rien ne se passe, écrivez à', err: 'L’envoi a échoué. Vous pouvez m’écrire directement à', subject: 'Contact depuis le portfolio' },
     phone: 'Téléphone', place: 'Adresse',
     back: 'Tous les projets', next: 'Projet suivant', home: 'Accueil', stack: 'Technologies', team: 'Équipe', context: 'Contexte', year: 'Année',
-    footer: 'Portfolio de Hiba El Kadiri, Data Science et Intelligence Artificielle, Marrakech.',
+    footer: 'Portfolio de Hiba El Kadiri (Hiba Elkadiri), Data Science et Intelligence Artificielle, Marrakech.',
     nf: 'Page introuvable', nfP: 'Cette adresse ne correspond à aucune page du portfolio.', nfB: 'Revenir à l’accueil',
     viz: {
       cls: 'Type de trafic', real: 'Flux réel', gen: 'Généré par le modèle B', cvNote: 'Un exemple par classe. Valeurs en rang gaussien, 3 cellules de remplissage hachurées.',
@@ -39,9 +39,9 @@ export const ui = {
     },
   },
   en: {
-    title: 'Hiba El Kadiri | Aspiring Data Scientist & AI Engineer',
+    title: 'Hiba El Kadiri (Hiba Elkadiri) | Aspiring Data Scientist & AI Engineer',
     description:
-      'Portfolio of Hiba El Kadiri, engineering student in Data Science and Generative AI in Marrakech. Projects, experience and resume. Internship from Feb 2027.',
+      'Portfolio of Hiba El Kadiri (Elkadiri), engineering student in Data Science and Generative AI in Marrakech. Projects, resume. Internship from Feb 2027.',
     skip: 'Skip to content', menu: 'Menu', theme: 'Switch between light and dark theme',
     nav: [['about', 'About'], ['experience', 'Experience'], ['projects', 'Projects'], ['skills', 'Skills'], ['education', 'Education'], ['contact', 'Contact']],
     cv: 'Download my resume', cvShort: 'Resume (PDF)', cvFile: 'Resume in French, PDF',
@@ -53,7 +53,7 @@ export const ui = {
     gridNote: 'The background is a real 8×8 network traffic matrix from my CyberVision Gen project.',
     aboutH: 'About Hiba El Kadiri',
     about: [
-      'I am in the third year of the computer engineering programme at EMSI (École Marocaine des Sciences de l’Ingénieur) in Marrakech, in the AI and Data track. I specialise in Data Science and Generative Artificial Intelligence.',
+      'My name is Hiba El Kadiri, also written Hiba Elkadiri. I am in the third year of the computer engineering programme at EMSI (École Marocaine des Sciences de l’Ingénieur) in Marrakech, in the AI and Data track. I specialise in Data Science and Generative Artificial Intelligence.',
       'At Orange Maroc, I designed an AI agent that analyses and validates emerging OTT applications. My projects cover NLP for Moroccan Darija, GANs for cybersecurity, reinforcement learning and data engineering.',
       'My goal is to join a Data or AI team for my final-year project, then work as a Data Scientist or AI Engineer.',
     ],
@@ -69,7 +69,7 @@ export const ui = {
     form: { name: 'Your name', email: 'Your email', message: 'Your message', send: 'Send message', mail: 'Prepare the email', mailNote: 'Your email app will open with the message ready to send.', sending: 'Sending…', ok: 'Message sent. Thank you, I will reply by email.', opened: 'Your email app should open with the message. If nothing happens, write to', err: 'The message could not be sent. You can write to me directly at', subject: 'Contact from the portfolio' },
     phone: 'Phone', place: 'Location',
     back: 'All projects', next: 'Next project', home: 'Home', stack: 'Technologies', team: 'Team', context: 'Context', year: 'Year',
-    footer: 'Portfolio of Hiba El Kadiri, Data Science and Artificial Intelligence, Marrakech.',
+    footer: 'Portfolio of Hiba El Kadiri (Hiba Elkadiri), Data Science and Artificial Intelligence, Marrakech.',
     nf: 'Page not found', nfP: 'This address does not match any page of the portfolio.', nfB: 'Back to home',
     viz: {
       cls: 'Traffic type', real: 'Real flow', gen: 'Generated by model B', cvNote: 'One example per class. Gaussian-rank values, 3 hatched padding cells.',

@@ -10,7 +10,7 @@ import { person } from '../data/ld.js';
 const { lang } = Astro.props, u = ui[lang], F = u.form, path = lang === 'en' ? '/en/' : '/', page = site.url + path;
 const big = projects.filter((p) => p.body), small = projects.filter((p) => !p.body);
 const ld = [person(lang),
-  { '@type': 'WebSite', '@id': site.url + '/#website', url: site.url + '/', name: site.name, alternateName: 'Portfolio Hiba El Kadiri', inLanguage: ['fr', 'en'], publisher: { '@id': site.url + '/#person' } },
+  { '@type': 'WebSite', '@id': site.url + '/#website', url: site.url + '/', name: site.name, alternateName: ['Hiba Elkadiri', 'Portfolio Hiba El Kadiri'], inLanguage: ['fr', 'en'], publisher: { '@id': site.url + '/#person' } },
   { '@type': 'ProfilePage', '@id': page + '#page', url: page, name: u.title, description: u.description, inLanguage: lang, isPartOf: { '@id': site.url + '/#website' }, mainEntity: { '@id': site.url + '/#person' } }];
 const direct = !!site.web3formsKey;
 ---
