@@ -1,0 +1,40 @@
+---
+import M from '../data/matrices.json';
+import { ui } from '../data/content.js';
+import { t } from '../data/projects.js';
+const { p, lang } = Astro.props;
+const v = ui[lang].viz, cls = Object.keys(M), first = 'Bot';
+const cell = (x) => (x === null ? { class: 'm' } : { class: x < 0 ? 'n' : 'p', style: `--v:${(Math.abs(x) / 3).toFixed(2)}` });
+const f = (n, d = 2) => n.toLocaleString(lang, { minimumFractionDigits: d, maximumFractionDigits: d });
+// seuil : précision, rappel, F1 (notebook 01_churn_analysis)
+const th = [[.2, .466, .794, .587], [.3, .6, .684, .639], [.4, .698, .566, .625], [.5, .81, .458, .585]];
+---
+{p.viz === 'matrix' && <figure class="viz" data-matrix={JSON.stringify(M)}>
+<label for="cls">{v.cls}</label><select id="cls">{cls.map((c) => <option selected={c === first}>{c}</option>)}</select>
+<div class="pair">{[['real', v.real], ['b', v.gen]].map(([k, l]) => <div><p>{l}</p><div class="mx" data-k={k} aria-hidden="true">{M[first][k].map((x) => <i {...cell(x)} />)}</div></div>)}</div>
+<figcaption>{v.cvNote}</figcaption></figure>}
+{p.viz === 'traffic' && <figure class="viz traffic"><div class="bars">
+{[[v.base, -7152.52, ''], [v.rl, -5102.32, 'hi']].map(([l, n, c]) => <div><div class="lab"><span>{l}</span><span>{Math.round(n).toLocaleString(lang).replace('-', '−')}</span></div><div class="track"><div class={`fill ${c}`} style={`--w:${(-n / 7152.52 * 100).toFixed(1)}%`} /></div></div>)}
+</div><figcaption>{v.trNote}</figcaption></figure>}
+{p.viz === 'churn' && <figure class="viz" data-churn={JSON.stringify(th)} data-lang={lang}>
+<label for="th">{v.th}</label><input id="th" type="range" min="0" max="3" step="1" value="2" aria-valuetext={f(.4)}>
+<div class="ticks" aria-hidden="true">{th.map((r) => <span>{f(r[0])}</span>)}</div>
+<div class="bars">{[v.prec, v.rec, v.f1].map((l, i) => <div><div class="lab"><span>{l}</span><output for="th">{f(th[2][i + 1])}</output></div><div class="track"><div class:list={['fill', { hi: i === 2 }]} style={`--w:${th[2][i + 1] * 100}%`} /></div></div>)}</div>
+<figcaption>{v.chNote}</figcaption></figure>}
+{p.viz === 'video' && <figure class="viz">
+<video controls muted playsinline preload="none" poster={p.videos[0].src + '.webp'} width="1280" height="720" aria-label={t(p.videos[0].t, lang)}><source src={p.videos[0].src + '.mp4'} type="video/mp4"></video>
+<figcaption>{t(p.videos[0].t, lang)}</figcaption></figure>}
+<script>
+document.querySelectorAll<HTMLElement>('[data-matrix]').forEach((el) => {
+  const M = JSON.parse(el.dataset.matrix!), s = el.querySelector('select')!;
+  const draw = () => el.querySelectorAll<HTMLElement>('.mx').forEach((g) => M[s.value][g.dataset.k!].forEach((x: number | null, i: number) => {
+    if (x === null) return; const c = g.children[i] as HTMLElement; c.className = x < 0 ? 'n' : 'p'; c.style.setProperty('--v', String(Math.abs(x) / 3)); }));
+  s.addEventListener('change', draw); if (s.value !== 'Bot') draw();
+});
+document.querySelectorAll<HTMLElement>('[data-churn]').forEach((el) => {
+  const T = JSON.parse(el.dataset.churn!), r = el.querySelector('input')!, fills = el.querySelectorAll<HTMLElement>('.fill'), outs = el.querySelectorAll('output');
+  const f = (n: number) => n.toLocaleString(el.dataset.lang, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const draw = () => { const row = T[+r.value]; r.setAttribute('aria-valuetext', f(row[0])); fills.forEach((e, i) => { e.style.setProperty('--w', row[i + 1] * 100 + '%'); outs[i].textContent = f(row[i + 1]); }); };
+  r.addEventListener('input', draw); if (r.value !== '2') draw();
+});
+</script>

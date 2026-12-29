@@ -1,0 +1,102 @@
+---
+import Base from '../layouts/Base.astro';
+import Viz from './Viz.astro';
+import M from '../data/matrices.json';
+import mosaic from '../data/mosaic.json';
+import { site } from '../data/site.js';
+import { ui, experience, skills, soft, education, certs } from '../data/content.js';
+import { projects, t, num, casePath } from '../data/projects.js';
+import { person } from '../data/ld.js';
+const { lang } = Astro.props, u = ui[lang], F = u.form, path = lang === 'en' ? '/en/' : '/', page = site.url + path;
+const big = projects.filter((p) => p.body), small = projects.filter((p) => !p.body);
+const ld = [person(lang),
+  { '@type': 'WebSite', '@id': site.url + '/#website', url: site.url + '/', name: site.name, alternateName: 'Portfolio Hiba El Kadiri', inLanguage: ['fr', 'en'], publisher: { '@id': site.url + '/#person' } },
+  { '@type': 'ProfilePage', '@id': page + '#page', url: page, name: u.title, description: u.description, inLanguage: lang, isPartOf: { '@id': site.url + '/#website' }, mainEntity: { '@id': site.url + '/#person' } }];
+const direct = !!site.web3formsKey;
+---
+<Base lang={lang} title={u.title} description={u.description} path={path} alt={lang === 'en' ? '/' : '/en/'} ld={ld} type="profile">
+<div class="hero"><div class="wrap">
+<div>
+<h1>Hiba El&nbsp;Kadiri</h1>
+<p class="role">{u.role}</p>
+<p class="intro">{u.intro}</p>
+<p class="avail">{u.avail}</p>
+<div class="row"><a class="btn main" href="#contact">{u.contactMe}</a><a class="btn line" href={site.cv} download>{u.cv}</a></div>
+<div class="row links"><a href={site.linkedin} rel="me noopener">LinkedIn</a><a href={site.github} rel="me noopener">GitHub</a></div>
+</div>
+<div class="gridcol"><div class="matrix-hero">
+{M['DoS Slowhttptest'].real.map((x, i) => <i aria-hidden="true" class={x === null ? 'm' : x < 0 ? 'n' : 'p'} style={`grid-area:${(i >> 3) + 1}/${(i % 8) + 1};--v:${(Math.abs(x ?? 0) / 3).toFixed(2)}`} />)}
+<div class="portrait"><img src="/img/hiba-el-kadiri.webp" width="660" height="792" alt={u.portraitAlt} fetchpriority="high">
+{mosaic.map((c, i) => <b aria-hidden="true" style={`--c:${c};--d:${(.25 + ((i * 17) % 30) * .035).toFixed(2)}s`} />)}</div>
+</div><p class="gridnote">{u.gridNote}</p></div>
+</div></div>
+
+<section id="about"><div class="wrap"><h2>{u.aboutH}</h2><div class="two">
+<div>{u.about.map((p, i) => <p class={i ? '' : 'lead'}>{p}</p>)}</div>
+<dl class="facts">{u.facts.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
+</div></div></section>
+
+<section id="experience" class="tinted"><div class="wrap"><h2>{u.expH}</h2>
+{experience.map((e) => <article class="job"><div><p class="org">{e.org}</p><p class="when">{e.when[lang]}</p></div>
+<div><h3>{e.role[lang]}</h3><p class="what">{e.what[lang]}</p><ul>{e.points[lang].map((x) => <li>{x}</li>)}</ul><p class="tech">{e.tech.join(', ')}</p></div></article>)}
+</div></section>
+
+<section id="projects"><div class="wrap"><h2>{u.projH}</h2><p class="sub">{u.projP}</p>
+{big.map((p) => <article class="proj"><div>
+<p class="tag">{t(p.tag, lang)}</p><h3>{t(p.name, lang)}</h3><p class="short">{t(p.short, lang)}</p>
+{p.metric && <p class="metric"><strong>{num(p.metric[0], lang)}</strong><span>{p.metric[1][lang]}</span></p>}
+<p class="tech">{p.tech.join(', ')}</p>
+<div class="row"><a class="btn solid" href={casePath(p, lang)}>{u.see}<span class="sr"> : {t(p.name, lang)}</span></a><a href={p.repo} rel="noopener">{u.code}<span class="sr"> : {t(p.name, lang)}</span></a></div>
+</div><Viz p={p} lang={lang} /></article>)}
+<div class="minors">{small.map((p) => <article class="minor"><p class="tag">{t(p.tag, lang)}</p><h3>{t(p.name, lang)}</h3><p class="short">{t(p.short, lang)}</p><p class="tech">{p.tech.join(', ')}</p><p class="note">{u.noRepo}</p></article>)}</div>
+</div></section>
+
+<section id="skills" class="tinted"><div class="wrap"><h2>{u.skillsH}</h2>
+<dl class="skills">{skills.map(([k, l]) => <div><dt>{k[lang]}</dt><dd>{l.map((x) => <span>{t(x, lang)}</span>)}</dd></div>)}
+<div><dt>{u.softH}</dt><dd>{soft[lang].map((x) => <span>{x}</span>)}</dd></div></dl>
+</div></section>
+
+<section id="education"><div class="wrap two" style="margin-top:0">
+<div><h2>{u.eduH}</h2><ol class="edu">{education.map(([w, n, s]) => <li><span class="when">{w[lang]}</span><h3>{n[lang]}</h3>{s && <p>{s[lang]}</p>}</li>)}</ol></div>
+<div class="certs"><h3>{u.certH}</h3><ul>{certs.map(([n, o]) => <li>{n[lang]}{o && <><br><span>{o}</span></>}</li>)}</ul></div>
+</div></section>
+
+<section id="contact" class="contact"><div class="wrap two">
+<div><h2>{u.contactH}</h2><p>{u.contactP}</p>
+<dl><div><dt>E-mail</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
+<div><dt>{u.phone}</dt><dd><a href={`tel:${site.phone.replace(/[^+\d]/g, '')}`}>{site.phone}</a></dd></div>
+<div><dt>LinkedIn</dt><dd><a href={site.linkedin} rel="me noopener">linkedin.com/in/hiba-el-kadiri</a></dd></div>
+<div><dt>GitHub</dt><dd><a href={site.github} rel="me noopener">github.com/Hiba-Elkadiri</a></dd></div>
+<div><dt>{u.place}</dt><dd>{u.facts[1][1]}</dd></div></dl></div>
+<form id="form" action="https://api.web3forms.com/submit" method="post" data-key={site.web3formsKey} data-to={site.email} data-t={JSON.stringify(F)}>
+<div><label for="name">{F.name}</label><input id="name" name="name" autocomplete="name" required maxlength="100"></div>
+<div><label for="email">{F.email}</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="200"></div>
+<div><label for="message">{F.message}</label><textarea id="message" name="message" rows="6" required maxlength="4000"></textarea></div>
+<label class="hp" aria-hidden="true">Ne pas remplir<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label>
+<div><button class="btn main" type="submit">{direct ? F.send : F.mail}</button></div>
+{!direct && <p class="form-note">{F.mailNote}</p>}
+<p class="status" role="status"></p>
+</form></div></section>
+</Base>
+<script>
+const form = document.getElementById('form') as HTMLFormElement, st = form.querySelector('.status')!, T = JSON.parse(form.dataset.t!), to = form.dataset.to!;
+const btn = form.querySelector('button')!;
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const d = new FormData(form), g = (k: string) => String(d.get(k) ?? '').trim();
+  if (d.get('botcheck')) return;
+  const subject = `${T.subject} : ${g('name')}`;
+  if (!form.dataset.key) {
+    st.textContent = `${T.opened} ${to}.`;
+    location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`${g('message')}\n\n${g('name')}\n${g('email')}`)}`;
+    return;
+  }
+  st.textContent = T.sending; btn.disabled = true;
+  try {
+    const r = await fetch(form.action, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ access_key: form.dataset.key, subject, name: g('name'), email: g('email'), message: g('message') }) });
+    if (!r.ok || !(await r.json()).success) throw 0;
+    st.textContent = T.ok; form.reset();
+  } catch { st.textContent = `${T.err} ${to}.`; }
+  btn.disabled = false;
+});
+</script>

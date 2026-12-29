@@ -1,0 +1,69 @@
+---
+import '../styles/global.css';
+import { site } from '../data/site.js';
+import { ui } from '../data/content.js';
+const { lang, title, description, path, alt, ld = [], noindex = false, image = '/img/og.png', type = 'website' } = Astro.props;
+const u = ui[lang], abs = (p) => site.url + p, home = lang === 'en' ? '/en/' : '/';
+const fr = lang === 'fr' ? path : alt, en = lang === 'en' ? path : alt;
+const ldjson = JSON.stringify({ '@context': 'https://schema.org', '@graph': ld }).replace(/</g, '\\u003c');
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title}</title>
+<meta name="description" content={description}>
+<meta name="author" content={site.name}>
+<meta name="robots" content={noindex ? 'noindex' : 'index,follow,max-image-preview:large'}>
+{site.googleVerification && <meta name="google-site-verification" content={site.googleVerification}>}
+{!noindex && <>
+<link rel="canonical" href={abs(path)}>
+<link rel="alternate" hreflang="fr" href={abs(fr)}>
+<link rel="alternate" hreflang="en" href={abs(en)}>
+<link rel="alternate" hreflang="x-default" href={abs(fr)}>
+<meta property="og:url" content={abs(path)}></>}
+<meta property="og:type" content={type}>
+<meta property="og:site_name" content={site.name}>
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:image" content={abs(image)}>
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hiba El Kadiri, Data Science & AI">
+<meta property="og:locale" content={lang === 'fr' ? 'fr_FR' : 'en_US'}>
+<meta property="og:locale:alternate" content={lang === 'fr' ? 'en_US' : 'fr_FR'}>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#3730c8">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/funnel-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/funnel-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script is:inline>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
+{ld.length > 0 && <script is:inline type="application/ld+json" set:html={ldjson} />}
+</head>
+<body>
+<a class="skip" href="#main">{u.skip}</a>
+<header class="top"><div class="wrap">
+<a class="brand" href={home}><svg viewBox="0 0 8 8" aria-hidden="true"><path fill="#fff" d="M0 0h2v3h4V0h2v8H6V5H2v3H0z"/><path fill="#ffd93b" d="M6 0h2v2H6z"/></svg>{site.name}</a>
+<nav id="nav" aria-label={u.menu}>{u.nav.map(([id, l]) => <a href={`${home}#${id}`}>{l}</a>)}</nav>
+<div class="tools">
+<a class="tool cvtop" href={site.cv} download>{u.cvShort}</a>
+<a class="tool" href={alt} hreflang={lang === 'fr' ? 'en' : 'fr'} lang={lang === 'fr' ? 'en' : 'fr'}><span aria-hidden="true">{lang === 'fr' ? 'EN' : 'FR'}</span><span class="sr">{lang === 'fr' ? 'English version (EN)' : 'Version française (FR)'}</span></a>
+<button class="tool" id="theme" type="button" aria-label={u.theme}><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+<button class="tool burger" id="burger" type="button" aria-expanded="false" aria-controls="nav">{u.menu}</button>
+</div></div></header>
+<main id="main"><slot /></main>
+<footer><div class="wrap"><p>{u.footer}</p><div><a href={site.linkedin} rel="me noopener">LinkedIn</a><a href={site.github} rel="me noopener">GitHub</a><a href={site.cv} download>{u.cvShort}</a></div></div></footer>
+<script>
+const root = document.documentElement, nav = document.getElementById('nav')!, burger = document.getElementById('burger')!;
+document.getElementById('theme')!.addEventListener('click', () => {
+  const now = root.dataset.theme || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light');
+  root.dataset.theme = now === 'dark' ? 'light' : 'dark';
+  try { localStorage.setItem('theme', root.dataset.theme); } catch {}
+});
+const menu = (o: boolean) => { nav.classList.toggle('open', o); burger.setAttribute('aria-expanded', String(o)); };
+burger.addEventListener('click', () => menu(!nav.classList.contains('open')));
+nav.addEventListener('click', () => menu(false));
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('open')) { menu(false); burger.focus(); } });
+</script>
+</body></html>

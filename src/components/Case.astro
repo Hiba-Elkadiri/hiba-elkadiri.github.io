@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import Viz from './Viz.astro';
+import { site } from '../data/site.js';
+import { ui } from '../data/content.js';
+import { cases, t, casePath } from '../data/projects.js';
+import { person } from '../data/ld.js';
+const { p, lang } = Astro.props, u = ui[lang], path = casePath(p, lang), url = site.url + path, home = lang === 'en' ? '/en/' : '/';
+const title = t(p.title, lang), next = cases[(cases.indexOf(p) + 1) % cases.length], T = p.table;
+const f = (n) => n.toLocaleString(lang, { minimumFractionDigits: T.digits ?? 3, maximumFractionDigits: T.digits ?? 3 }).replace('-', '−');
+const me = { '@id': site.url + '/#person' };
+const ld = [person(lang),
+  { '@type': 'SoftwareSourceCode', '@id': url + '#project', name: t(p.name, lang), headline: title, description: t(p.desc, lang), url, codeRepository: p.repo, programmingLanguage: 'Python', keywords: p.tech.join(', '), inLanguage: lang, author: p.team.fr.includes('Asmae') ? [me, { '@type': 'Person', name: 'Asmae Ezzandaouy' }] : me },
+  { '@type': 'BreadcrumbList', itemListElement: [[u.home, site.url + home], [u.nav[2][1], site.url + home + '#projects'], [t(p.name, lang), url]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) },
+  ...(p.videos ?? []).map((v) => ({ '@type': 'VideoObject', name: t(v.t, lang), description: t(p.desc, lang), thumbnailUrl: site.url + v.src + '.webp', contentUrl: site.url + v.src + '.mp4', uploadDate: '2026-12-19T00:00:00+01:00', duration: v.dur, inLanguage: 'fr', creator: me }))];
+---
+<Base lang={lang} title={`${title} | Hiba El Kadiri`} description={t(p.desc, lang)} path={path} alt={casePath(p, lang === 'en' ? 'fr' : 'en')} ld={ld} type="article">
+<div class="case-head"><div class="wrap">
+<nav aria-label="Breadcrumb"><ol class="crumb"><li><a href={home}>{u.home}</a></li><li><a href={home + '#projects'}>{u.nav[2][1]}</a></li><li><span aria-current="page">{t(p.name, lang)}</span></li></ol></nav>
+<h1>{title}</h1><p class="short">{t(p.short, lang)}</p><a class="btn main" href={p.repo} rel="noopener">{u.code}</a>
+</div></div>
+<section><div class="wrap case">
+<article>
+{p.videos ? p.videos.map((v) => <figure class="viz"><video controls muted playsinline preload="none" poster={v.src + '.webp'} width="1280" height="720" aria-label={t(v.t, lang)}><source src={v.src + '.mp4'} type="video/mp4"></video><figcaption>{t(v.t, lang)}</figcaption></figure>) : <Viz p={p} lang={lang} />}
+{p.body[lang].map(([h, ps, list], i) => <><h2>{h}</h2>{ps.slice(0, list ? 1 : 9).map((x) => <p>{x}</p>)}{list && <ul>{list.map((x) => <li>{x}</li>)}</ul>}</>)}
+{T && <div class="tablebox" tabindex="0" role="region" aria-label={T.cap[lang]}><table><caption>{T.cap[lang]}</caption><thead><tr>{T.head[lang].map((h) => <th scope="col">{h}</th>)}</tr></thead>
+<tbody>{T.rows.map((r) => <tr>{r.map((c, i) => i ? <td class={i === T.best ? 'best' : ''}>{f(c)}</td> : <th scope="row">{c[lang]}</th>)}</tr>)}</tbody></table></div>}
+</article>
+<aside><dl><div><dt>{u.year}</dt><dd>{p.year}</dd></div><div><dt>{u.team}</dt><dd>{p.team[lang]}</dd></div><div><dt>{u.stack}</dt><dd>{p.tech.join(', ')}</dd></div><div><dt>GitHub</dt><dd><a href={p.repo} rel="noopener">{p.repo.split('/').pop()}</a></dd></div></dl></aside>
+</div></section>
+<div class="wrap nextp"><p>{u.next}</p><a href={casePath(next, lang)}>{t(next.name, lang)}</a></div>
+</Base>
